@@ -1,10 +1,15 @@
-# Kailash Mansarovar Yatra 2027 — landing page for pilgrims from Australia
+# Kailash Mansarovar Yatra 2027 from Australia
 
-Static Google Ads landing page, published on Cloudflare Workers / Pages (`kailash-landing-au`).
+This static Cloudflare Workers site uses the family Yatra design. Edit `index.html`
+and `assets/` directly. The older country generator skips this page. The previous
+templates in `src/` are excluded from deployment.
 
-`index.html` is generated from the main landing page (`kailash-landing` repo) by
-`build_country_pages.py` in the `kailash-country-builder` folder. Edit the country
-text there, not here, then rebuild and redeploy:
+Keep USD prices in the route cards, structured data and `assets/trip.js` in sync.
+The planner rounds A$ estimates to the nearest A$10 using `audPerUsd`. Update the
+rate and static estimates in `index.html` together. All dates are provisional.
 
-    python build_country_pages.py
-    npx wrangler deploy        (run inside this folder)
+Campaign links support `?tour=tat`, `?tour=heli`, `?tour=jeep` and `?tour=lhasa`.
+GTM events use market `AU`, landing page `au_2027` and enquiry references
+starting with `KTP-AU-`.
+
+Deploy from this directory with `npx wrangler deploy`.
