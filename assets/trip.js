@@ -108,6 +108,12 @@ function render(){
  byId('drafttext').textContent=message;
  byId('summary').textContent=summary;
  all('[data-wa]').forEach(a=>{a.href='https://wa.me/9779714659001?text='+encodeURIComponent(message)});
+ all('a[data-pick]').forEach(a=>{a.href='https://wa.me/9779714659001?text='+encodeURIComponent(routeMessage(a))});
+}
+// Route cards open WhatsApp with a message for that route.
+function routeMessage(a){
+ const card=a.closest('.routeBody'),text=s=>card.querySelector(s).textContent.trim();
+ return ['Namaste! I’m interested in the Kailash Mansarovar Yatra from Australia in 2027.','','Route: '+text('h3')+' ('+text('span')+')','Indicative price: '+text('b')+' ('+text('small').replace(/^From/,'from')+')','','Please send the detailed day-by-day itinerary, available 2027 departure dates and an itemised USD quote with an AUD estimate.','Ref: '+reference].join('\n');
 }
 function refresh(){updateSchedule();render()}
 function handleChange(id){
@@ -122,7 +128,7 @@ function handleChange(id){
  if(id==='departure'||id==='month')eventFor('departure_selected',{month:preference('month')||'flexible',date_selected:!!preference('departure')});
 }
 byId('inquiry').addEventListener('change',e=>handleChange(e.target.id));
-all('[data-pick]').forEach(btn=>btn.onclick=()=>{
+all('button[data-pick]').forEach(btn=>btn.onclick=()=>{
  byId('tour').value=btn.dataset.pick;
  handleChange('tour');
  byId('dates').scrollIntoView({block:'start'});
@@ -135,6 +141,17 @@ all('[data-extra]').forEach(btn=>btn.onclick=()=>{
  choice.dispatchEvent(new Event('change',{bubbles:true}));
  choice.scrollIntoView({block:'center'});
  choice.focus({preventScroll:true});
+});
+all('a[data-pick]').forEach(a=>{
+ a.target='_blank';
+ a.rel='noopener noreferrer';
+ a.addEventListener('click',()=>{
+   const ref=reference;
+   byId('tour').value=a.dataset.pick;
+   eventFor('package_selected');
+   eventFor('whatsapp_click',{placement:'route_card',cta_location:'route_card',package:a.dataset.pick,enquiry_ref:ref});
+   setTimeout(()=>{if(reference===ref)reference=newRef();refresh()},500);
+ });
 });
 let lastCompleted='';
 all('[data-wa]').forEach(a=>a.addEventListener('click',()=>{
